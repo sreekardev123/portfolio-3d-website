@@ -1,0 +1,353 @@
+/* .nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transform: translateY(-100%);
+  transition: transform 300ms ease;
+  backdrop-filter: blur(6px);
+}
+
+.nav.show {
+  transform: translateY(0);
+}
+
+.nav.hide {
+  transform: translateY(-100%);
+}
+
+.navInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #dd4c62;
+  color: white;
+  font-weight: 700;
+}
+
+.brandName {
+  color: white;
+  font-weight: 600;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.themeToggle {
+  background: #2f204e;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .brandName {
+    display: none;
+  }
+}
+
+ */
+
+
+ /* ===== NAVBAR BASE ===== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(25, 25, 25, 0.35);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transform: translateY(-100%);
+  transition: transform 0.5s ease, background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.nav.show {
+  transform: translateY(0);
+}
+
+.nav.hide {
+  transform: translateY(-100%);
+}
+
+/* ===== NAV INNER ===== */
+.navInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 50px;
+  max-width: 1200px;
+  margin: auto;
+  
+}
+
+/* ===== BRAND / LOGO ===== */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.7rem;
+  transition: color 0.5s, text-shadow 0.5s;
+  text-shadow: 0 0 8px rgba(255,255,255,0.2);
+  margin-left: -80px
+}
+
+.logo {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.5s;
+  font-weight: 600;
+  font-size: 2rem;
+}
+
+.brandName {
+  letter-spacing: 0.4px;
+  transition: color 0.5s, text-shadow 0.5s;
+  text-shadow: 0 0 8px rgba(255,255,255,0.3);
+}
+
+/* Glow effect for changing colors */
+.brand, .brandName {
+  animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+  0% { text-shadow: 0 0 8px rgba(255,255,255,0.2); }
+  100% { text-shadow: 0 0 15px rgba(255,255,255,0.7); }
+}
+
+/* ===== LINKS CENTER ===== */
+.links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  justify-content: center;
+  flex: 1;
+}
+
+.links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.links a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, #3b82f6, #ec4899);
+  transition: width 0.3s ease;
+}
+
+.links a:hover::after {
+  width: 100%;
+}
+
+/* ===== THEME TOGGLE ===== */
+.themeToggle {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-right: 12px; /* spacing after toggle */
+}
+
+.themeToggle:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+/* ===== LIGHT THEME ===== */
+.nav.light {
+  background: rgba(255, 255, 255, 0.55);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.nav.light .brand, .nav.light .brandName,
+.nav.light .links a {
+  color: #000;
+}
+
+.nav.light .themeToggle {
+  color: #000;
+  background: rgba(0,0,0,0.08);
+}
+
+/* ===== RESPONSIVE ===== */
+/* @media (max-width: 768px) {
+  .brandName {
+    display: none;
+  }
+
+  .links {
+    gap: 20px;
+  }
+
+  .navInner {
+    padding: 8px 16px;
+  }
+
+  .logo {
+    width: 45px;
+    height: 45px;
+  }
+
+  .themeToggle {
+    font-size: 0.8rem;
+    padding: 4px 6px;
+  }
+} */
+
+/* ===== RIGHT CONTROLS ===== */
+.rightControls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Hamburger Menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 25px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: #fff;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Mobile view */
+@media (max-width: 768px) {
+  .links {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: rgba(25,25,25,0.95);
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 0;
+    display: none;
+    text-align: center;
+  }
+
+  .links.mobileOpen {
+    display: flex;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .themeToggle {
+    margin-right: 0;
+  }
+
+  .navInner {
+    padding: 8px 20px;
+  }
+}
+
+.downloadCvNavButton {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff !important;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 20px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.22);
+  transition: all 0.3s ease;
+  text-decoration: none;
+  margin-left: 0px; /* remove large left margin */
+  margin-right: -60px;
+  letter-spacing: 0.3px;
+}
+.downloadCvNavButton:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+@media (max-width: 767px) {
+  .downloadCvNavButton {
+    font-size: 14px;
+    padding: 6px 14px;
+    margin-left: 0;
+    min-width: 110px;
+  }
+}

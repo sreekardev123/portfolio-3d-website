@@ -1,0 +1,406 @@
+/* ===== ABOUT SECTION ===== */
+.aboutSection {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  padding: 0 8vw 3vw 8vw;
+  scroll-margin-top: 80px; /* offset for navbar smooth scroll */
+  position: relative;
+  overflow: hidden;
+}
+
+.particlesBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.aboutContainer {
+  display: flex;
+  align-items: stretch;
+  gap: 36px;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1100px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== LEFT: PROFILE CARD WITH GLASSMORPHISM ===== */
+.aboutLeft {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 500px;
+  margin-left: -60px;
+}
+
+.profileCard {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%); /* gradient matching button theme */
+  backdrop-filter: blur(20px) saturate(180%); /* frosted glass blur */
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3); /* matching button shadow color */
+  border: 1px solid rgba(102, 126, 234, 0.3); /* matching button border color */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+  min-height: 490px;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  
+}
+
+.profileCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(102, 126, 234, 0.5);
+}
+
+.profileImage {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 20px;
+  margin-top: 30px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2); /* subtle shadow around profile */
+}
+
+/* ===== SOCIAL BUTTONS ===== */
+.socialButtons {
+  display: flex;
+  gap: 18px;
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 2px solid rgba(102, 126, 234, 0.3);
+  width: 100%;
+  justify-content: center;
+  position: relative;
+  /* margin-bottom: -50px; */
+}
+
+.socialButton {
+  color: #fff;
+  text-decoration: none;
+  font-size: 20px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.socialButton:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Match download button style for social buttons */
+.downloadButtonStyle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  padding: 14px 28px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.downloadButtonStyle::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: blink 2s infinite;
+}
+
+.downloadButtonStyle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.downloadButtonStyle:active {
+  transform: translateY(0);
+}
+
+/* Three.js effect container for social buttons */
+.socialButtonWithEffect {
+  position: relative;
+  overflow: visible;
+  z-index: 1;
+}
+
+/* Remove white shimmer animation from social buttons */
+.socialButtonWithEffect::before {
+  display: none !important;
+}
+
+.socialButtonWithEffect:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+  z-index: 2;
+}
+
+/* ===== RIGHT: TEXT & BUTTONS ===== */
+.aboutRight {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 500px;
+}
+
+.aboutTitle {
+  margin: 20px 0 14px;
+  font-size: 32px;
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: -1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+.aboutText {
+  font-size: 19.5px;
+  color: #ffffff;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+.aboutText strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+/* .aboutEndLine {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  text-align: center;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.5px;
+  animation: fadeGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes fadeGlow {
+  0% {
+    opacity: 0.8;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.4);
+  }
+  100% {
+    opacity: 1;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+  }
+} */
+.aboutEndLine {
+  margin-top: 30px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  text-align: center;
+  letter-spacing: 0.6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+  animation: fadeGlow 3s ease-in-out infinite alternate;
+}
+
+.endIcon {
+  color: #ffd700;
+  font-size: 20px;
+  margin: 0 4px;
+  animation: iconPulse 2s ease-in-out infinite alternate;
+  transition: transform 0.3s ease;
+}
+
+.endIcon:hover {
+  transform: scale(1.2) rotate(10deg);
+}
+
+@keyframes fadeGlow {
+  0% {
+    opacity: 0.8;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+  }
+  100% {
+    opacity: 1;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+  }
+}
+
+@keyframes iconPulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+
+
+.sectionLabel {
+  font-weight: 700;
+  font-size: 20px;
+  color: #ffffff;
+  margin-bottom: 18px;
+}
+
+/* ===== DOWNLOAD BUTTON ===== */
+.downloadButtonContainer {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 20px;
+}
+
+.downloadButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  padding: 14px 28px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  transition: all 0.3s ease;
+}
+
+.downloadButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: blink 2s infinite;
+}
+
+.downloadButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.downloadButton:active {
+  transform: translateY(0);
+}
+
+@keyframes blink {
+  0% { left: -100%; }
+  50% { left: 100%; }
+  100% { left: 100%; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .aboutContainer {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .aboutLeft, .aboutRight {
+    min-height: auto;
+  }
+
+  .aboutTitle {
+    font-size: 28px;
+    white-space: normal;
+  }
+
+  .aboutText {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .profileCard {
+    max-width: 280px;
+    padding: 18px;
+  }
+
+  .profileImage {
+    width: 220px;
+    height: 220px;
+  }
+
+  .aboutTitle {
+    font-size: 24px;
+    white-space: normal;
+  }
+
+  .aboutText {
+    font-size: 17px;
+  }
+
+  .downloadButton {
+    font-size: 15px;
+    padding: 12px 22px;
+  }
+
+  .socialButton {
+    font-size: 18px;
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .profileImage {
+    width: 180px;
+    height: 180px;
+  }
+
+  .aboutTitle {
+    font-size: 22px;
+    white-space: normal;
+  }
+
+  .aboutText {
+    font-size: 16px;
+  }
+
+  .downloadButton {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+}

@@ -1,0 +1,206 @@
+.services {
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+}
+
+.sSection {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sTitle {
+  font-size: 88px;
+  margin-bottom: 24px;
+}
+
+.serviceList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.service {
+  width: 50%;
+  padding: 30px;
+  border-radius: 20px;
+  background-color: #2f213f;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+}
+
+.serviceIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0px rgba(255,255,255,0);
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+
+.serviceIcon img {
+  width: 24px;
+  height: 24px;
+}
+
+.service:hover .serviceIcon {
+  box-shadow: 0 0 20px rgba(255,255,255,0.6), 0 0 40px rgba(221,76,98,0.4);
+  transform: translateZ(0) scale(1.05);
+}
+
+.serviceInfo h2 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.serviceInfo h3 {
+  font-size: 13px;
+  font-weight: 300;
+}
+
+.service:nth-child(1) .serviceIcon {
+  background-color: #dd4c62;
+}
+.service:nth-child(2) .serviceIcon {
+  background-color: #025656;
+}
+.service:nth-child(3) .serviceIcon {
+  background-color: #6c5c0c;
+}
+
+.counterList {
+  width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+
+.counter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.counter h1 {
+  font-size: 48px;
+  color: #dd4c62;
+}
+
+.counter p {
+  font-size: 13px;
+  width: 120px;
+}
+
+.serviceSwiperVWrapper {
+  height: 380px;
+  max-width: 480px;
+}
+
+.serviceSwiperV {
+  height: 100%;
+}
+
+.serviceCardV {
+  width: clamp(260px, 92vw, 460px);
+  height: 110px;
+  border-radius: 22px;
+  background: #332544;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 16px 22px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  display: flex !important;
+  flex-direction: row !important; /* icon beside name */
+  align-items: center !important;
+}
+
+.serviceCardV .serviceIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.06);
+  flex: 0 0 52px;
+  margin-right: 14px; /* little gap between icon and text */
+}
+
+.serviceCardV .serviceIcon img {
+  width: 26px;
+  height: 26px;
+}
+
+.serviceCardV .serviceInfo {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.serviceCardV .serviceInfo h2 {
+  margin: 0 0 6px 0;
+}
+
+.serviceCardV .serviceInfo h3 {
+  margin: 0;
+}
+
+@media (max-width: 1536px) {
+  .service,
+  .counterList {
+    width: 70%;
+  }
+}
+
+@media (max-width: 1280px) {
+  .sTitle {
+    font-size: 128px;
+  }
+
+  .service {
+    width: 100%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .sTitle {
+    font-size: 48px;
+  }
+
+  .service,
+  .counterList {
+    width: 100%;
+  }
+
+  .serviceSwiperVWrapper {
+    height: 320px;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .services {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sSection {
+    width: 100%;
+  }
+
+  .sSection.right {
+    display: none;
+  }
+}
